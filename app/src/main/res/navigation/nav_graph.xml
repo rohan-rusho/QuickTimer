@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/dashboardFragment">
+
+    <fragment
+        android:id="@+id/dashboardFragment"
+        android:name="com.make_new_timerpro_45ultra.quicktimer.ui.dashboard.DashboardFragment"
+        android:label="Dashboard"
+        tools:layout="@layout/fragment_dashboard">
+        <action
+            android:id="@+id/action_dashboardFragment_to_timerDetailFragment"
+            app:destination="@id/timerDetailFragment" />
+        <action
+            android:id="@+id/action_dashboardFragment_to_createTimerFragment"
+            app:destination="@id/createTimerFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/timerListFragment"
+        android:name="com.make_new_timerpro_45ultra.quicktimer.ui.timer.TimerListFragment"
+        android:label="Timer"
+        tools:layout="@layout/fragment_timer_list" />
+
+    <fragment
+        android:id="@+id/historyFragment"
+        android:name="com.make_new_timerpro_45ultra.quicktimer.ui.history.HistoryFragment"
+        android:label="History"
+        tools:layout="@layout/fragment_history" />
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.make_new_timerpro_45ultra.quicktimer.ui.settings.SettingsFragment"
+        android:label="Settings"
+        tools:layout="@layout/fragment_settings" />
+
+    <fragment
+        android:id="@+id/createTimerFragment"
+        android:name="com.make_new_timerpro_45ultra.quicktimer.ui.timer.CreateTimerFragment"
+        android:label="New Timer"
+        tools:layout="@layout/fragment_create_timer" />
+
+    <fragment
+        android:id="@+id/timerDetailFragment"
+        android:name="com.make_new_timerpro_45ultra.quicktimer.ui.timer.TimerDetailFragment"
+        android:label="Timer Detail"
+        tools:layout="@layout/fragment_timer_detail">
+        <argument
+            android:name="timerId"
+            app:argType="integer" />
+        <action
+            android:id="@+id/action_timerDetailFragment_to_editTimerFragment"
+            app:destination="@id/editTimerFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/editTimerFragment"
+        android:name="com.make_new_timerpro_45ultra.quicktimer.ui.timer.EditTimerFragment"
+        android:label="Edit Timer"
+        tools:layout="@layout/fragment_create_timer">
+        <argument
+            android:name="timerId"
+            app:argType="integer" />
+    </fragment>
+
+    <action
+        android:id="@+id/action_dashboardFragment_to_createTimerFragment"
+        app:destination="@id/createTimerFragment" />
+
+    <action
+        android:id="@+id/action_timerListFragment_to_createTimerFragment"
+        app:destination="@id/createTimerFragment" />
+
+</navigation>
